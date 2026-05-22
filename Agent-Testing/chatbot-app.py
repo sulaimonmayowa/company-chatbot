@@ -47,10 +47,15 @@ if user_input := str.chat_input("How can I help you today?"):
             response_placeholder = str.empty()
 
             response = client.chat.completions.create(
-                model=os.getenv("MODEL"), messages=str.session_state.chat_history
+                model=os.getenv("MODEL"),
+                messages=str.session_state.chat_history,
+                stream=True,
             )
 
-            ai_reply = response.choices[0].message.content
+            # ai_reply = response.choices[0].message.content
+            ai_reply = str.write_stream(
+                response
+            )  # This will stream the response live in the placeholder
             response_placeholder.markdown(ai_reply)
 
         # Save AI reply to memory bank so it remembers this turn next time
